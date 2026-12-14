@@ -16,7 +16,7 @@ struct HigherOrLowerApp: App {
     var body: some Scene {
         WindowGroup {
            // HigherOrLowerView()
-            BlocksView()
+            CardFaceView()
         }
         // Open the window at the size the screen asks for.
         .windowResizability(.contentSize)
