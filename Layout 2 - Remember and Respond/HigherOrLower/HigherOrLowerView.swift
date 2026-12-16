@@ -10,7 +10,7 @@ import SwiftUI
 struct HigherOrLowerView: View {
     
     // MARK: - Stored properties
-     
+    
     // The game this screen shows. The screen remembers it.
     @State var game: Game = Game(
         cards: [7, 3, 10, 1, 8, 12, 5, 9, 2, 11],
@@ -18,12 +18,12 @@ struct HigherOrLowerView: View {
         score: 0,
         message: "Will the next card be higher or lower?"
     )
-
+    
     // MARK: - Computed properties
-
+    
     var body: some View {
         VStack(spacing: 20) {
-
+            
             // The title and the score, pushed apart.
             HStack {
                 Text("Higher or Lower")
@@ -32,9 +32,9 @@ struct HigherOrLowerView: View {
                 Text("Score: \(game.score)")
                     .font(.title2)
             }
-
+            
             Spacer()
-
+            
             // The card showing now.
             Text("\(game.cards[game.position])")
                 .font(.system(size: 80))
@@ -42,30 +42,52 @@ struct HigherOrLowerView: View {
                 .frame(width: 120, height: 180)
                 .background(Color.white)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
-
+            
             // A message for the player.
             Text(game.message)
-
+            
             Spacer()
-
+            
             // The two guesses, side by side.
             HStack {
                 Button("Higher") {
+                    guessHigher()
                     game.position += 1
                 }
                 .buttonStyle(.borderedProminent)
-
+                
                 Button("Lower") {
-                    // Nothing happens yet.
+                    guessLower()
+                    game.position += 1
                 }
                 .buttonStyle(.borderedProminent)
             }
-
+            
         }
         .padding()
         .frame(width: 420, height: 480)
     }
+    // MARK: - Functions
+    
+    // Runs when the player clicks Higher.
+    func guessHigher() {
+        let nextCard: Int = game.cards[game.position + 1]
+        if nextCard > game.cards[game.position] {
+            game.score += 1
+        }
+        
+    }
+    
+    // Runs when the player clicks Lower.
+    func guessLower() {
+        let nextCard: Int = game.cards[game.position + 1]
+        if nextCard < game.cards[game.position] {
+            game.score += 1
+            
+        }
+    }
 }
+
 
 #Preview {
     HigherOrLowerView()
